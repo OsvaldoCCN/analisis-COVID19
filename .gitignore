@@ -1,0 +1,11 @@
+# Credenciales locales
+.env
+
+# Datos pesados (descargar desde Kaggle, ver README)
+Covid_Data.csv
+RESPALDO.sql
+*.zip
+
+# Python
+__pycache__/
+*.pyc

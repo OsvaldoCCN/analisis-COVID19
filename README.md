@@ -4,12 +4,15 @@ Proyecto de análisis de datos COVID-19 con carga de datos desde CSV hacia MySQL
 
 ## Contenido del proyecto
 
-- `Covid_Data.csv`: dataset base que se carga en MySQL.
+- `data/muestra_covid.csv`: muestra de 1.000 filas del dataset, para revisar la estructura sin descargar el archivo completo.
 - `subida.py`: script de Python que lee el CSV por bloques y lo inserta en la tabla `covid_raw`.
 - `script.sql`: script SQL que crea dimensiones, tablas de hechos y consultas de verificación.
-- `RESPALDO.sql`: respaldo SQL de la base de datos.
 - `tarea3_final.pbix`: reporte de Power BI.
-- `.env`: variables locales para conectar Python con MySQL.
+- `.env.example`: plantilla de variables para conectar Python con MySQL.
+
+## Dataset
+
+Se usa el [COVID-19 Dataset de Kaggle](https://www.kaggle.com/datasets/meirnizri/covid19-dataset) (~1 millón de registros de pacientes con síntomas, estado e historial médico). Por su tamaño no se incluye en el repositorio: descarga `Covid_Data.csv` desde Kaggle y déjalo en la raíz del proyecto (está ignorado por Git).
 
 ## Requisitos
 
@@ -49,7 +52,7 @@ EXIT;
 
 ## 2. Configurar variables de entorno
 
-Edita el archivo `.env` con tus credenciales locales de MySQL y la ruta correcta del CSV.
+Copia la plantilla (`cp .env.example .env`) y edita `.env` con tus credenciales locales de MySQL y la ruta correcta del CSV.
 
 Ejemplo para macOS/Linux:
 
@@ -59,7 +62,7 @@ DB_PASSWORD=tu_password
 DB_HOST=localhost
 DB_PORT=3306
 DB_NAME=tarea3_raw
-CSV_PATH=/Users/yoko/Dev/analasis-COVID19/Covid_Data.csv
+CSV_PATH=/ruta/a/tu/proyecto/Covid_Data.csv
 ```
 
 Ejemplo para Windows:
@@ -124,7 +127,7 @@ Si Power BI pide actualizar la conexión, usa los mismos datos de MySQL configur
 
 ## Restaurar desde respaldo
 
-Si prefieres restaurar la base desde `RESPALDO.sql`, puedes hacerlo con:
+Si tienes un respaldo de la base (`RESPALDO.sql`, no incluido en el repositorio por su tamaño), puedes restaurarla con:
 
 ```bash
 mysql -u tu_usuario -p tarea3 < RESPALDO.sql
